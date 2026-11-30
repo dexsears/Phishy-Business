@@ -385,3 +385,6 @@ $("view").addEventListener("pointermove", e => {
 });
 route();
 })();
+
+document.querySelectorAll(".logo").forEach(el =>
+  el.addEventListener("animationend", () => { el.style.animation = "none"; }, { once: true }));
