@@ -148,7 +148,7 @@ mount.login = () => {
   f.onsubmit = e => {
     e.preventDefault(); const admin = lvl() === "admin";
     if (admin && pass.value !== ADMIN_PASSCODE) { err.textContent = pass.value ? "That passcode does not match. Try again." : "Enter the admin passcode."; pass.setAttribute("aria-invalid", "true"); pass.focus(); return; }
-    role.set(admin ? "admin" : "user"); location.hash = "#/overview"; route();
+    role.set(admin ? "admin" : "user"); nav("#/overview");
   };
 };
 pages.locked = () => `<h1>Admin only</h1><p class="lead">This page is for admins. Sign out, then sign in with the admin passcode.</p><a class="btn" href="#/overview">Back to overview</a>`;
@@ -313,6 +313,8 @@ $("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return
 const NAV = [["overview", "Overview"], ["explore", "Explore"], ["findings", "Findings"], ["about", "About"], ["data", "Data", "admin"]];
 let prev = null;
 let obs = [];   // observers for the current page, cleared on every route change
+// Go to a page once. If the address already matches, draw it directly. Otherwise the address change draws it.
+const nav = h => location.hash === h ? route() : (location.hash = h);
 // Run fn the first time el is on screen (so charts draw when you can see them).
 function whenSeen(el, fn) {
   if (!el) return;
@@ -371,7 +373,7 @@ function route() {
   if (prev && prev !== page) v.focus({preventScroll: true});
   prev = page;
 }
-$("out").onclick = () => { role.set(null); location.hash = "#/login"; route(); };
+$("out").onclick = () => { role.set(null); nav("#/login"); };
 window.addEventListener("hashchange", route);
 // motion button, top bar shadow on scroll, soft light that follows the pointer over cards
 const mo = $("mo"), syncMo = () => { mo.textContent = htmlEl.classList.contains("calm") ? "Play motion" : "Pause motion"; };
@@ -383,8 +385,6 @@ $("view").addEventListener("pointermove", e => {
   const c = e.target.closest(".panel, .kpi"); if (!c) return; const r = c.getBoundingClientRect();
   c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
 });
-route();
+// The page stays hidden until the first screen is drawn, so no half-built frame shows on load.
+try { route(); } finally { htmlEl.classList.add("ready"); }
 })();
-
-document.querySelectorAll(".logo").forEach(el =>
-  el.addEventListener("animationend", () => { el.style.animation = "none"; }, { once: true }));
