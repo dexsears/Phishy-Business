@@ -215,3 +215,5 @@ html.calm .rv{opacity:1!important;transform:none!important;filter:none!important
 .logo:hover,
 .logo:focus-visible,
 .logo .fish { animation: none !important; }
+
+html:not(.ready) .shell { visibility: hidden; }
