@@ -1,24 +1,5 @@
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Python virtual environments
-.venv/
-venv/
-env/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-.dev.vars
-
-# Local dataset
-PhiUSIIL_Phishing_URL_Dataset.csv
-
-# Local development files
-.DS_Store
-Thumbs.db
-
-# Cloudflare local configuration
-.wrangler/
+# Allow crawlers to index the main app, but keep raw datasets and scripts out of search results
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /sample.js
